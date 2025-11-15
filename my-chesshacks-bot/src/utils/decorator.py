@@ -85,8 +85,10 @@ class ChessManager:
 
         buffer = io.StringIO()
         try:
-            with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
-                self._reset_func(self._ctx)
+            #with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+            #    self._reset_func(self._ctx)
+            result = self._func(self._ctx)
+
         except Exception:
             captured_output = buffer.getvalue()
             if captured_output:
